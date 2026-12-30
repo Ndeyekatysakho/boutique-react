@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique en React et TypeScript : catalogue de produits, recherche, filtre par catégorie et panier.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison des deux ateliers
+
+### 1. Combien de fois appelait-on afficherPanier() ou afficherCatalogue() ?
+
+Dans l'atelier 1 : afficherPanier() était appelée 7 fois et afficherCatalogue() 2 fois. afficherCatalogue était aussi branchée 2 fois sur des événements (recherche et catégorie). Dans l'atelier 2 : aucune, car React met l'écran à jour automatiquement quand un état change.
+
+### 2. Quels fichiers sont identiques, et pourquoi ?
+
+types.ts, catalogue.ts, outils.ts et panier.ts. Ils contiennent les types, les données et les calculs, mais ne touchent pas à l'affichage.
+
+### 3. Un avantage et une difficulté de React
+
+Avantage : l'écran se met à jour tout seul, et chaque partie de la page a son propre composant.
+
+Difficulté : faire passer les fonctions d'un composant à l'autre avec les props, comme onAjouter.
